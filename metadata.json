@@ -1,0 +1,8 @@
+{
+  "name": "Òsétúrá — Moda Contemporânea com Referências Vintage",
+  "description": "Plataforma completa de e-commerce da Òsétúrá: vestuário masculino, feminino, infantil, jovem e acessórios com estética editorial atemporal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

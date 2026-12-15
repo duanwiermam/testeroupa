@@ -1,0 +1,285 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Dados pessoais e endereços do cliente Òsétúrá com consentimento LGPD.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "cpf": { "type": "string", "maxLength": 20 },
+        "addresses": { "type": "array" },
+        "lgpdConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "lgpdConsent", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produto de moda do catálogo Òsétúrá com variações independentes de cor e tamanho.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "category": { "type": "string", "enum": ["Feminino", "Masculino", "Infantil", "Jovem", "Acessórios"] },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "collection": { "type": "string", "maxLength": 80 },
+        "style": { "type": "string", "maxLength": 80 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "shortDescription": { "type": "string", "maxLength": 320 },
+        "fullDescription": { "type": "string", "maxLength": 4000 },
+        "originalPrice": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "fabricComposition": { "type": "string", "maxLength": 400 },
+        "manufacturingInfo": { "type": "string", "maxLength": 400 },
+        "washingInstructions": { "type": "string", "maxLength": 400 },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "variants": { "type": "array" },
+        "weightGrams": { "type": "number" },
+        "dimensionsCm": { "type": "object" },
+        "images": { "type": "array" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "number" },
+        "totalStock": { "type": "number" },
+        "salesCount": { "type": "number" },
+        "isNew": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isVintage": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "name", "sku", "category", "originalPrice", "published", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Banner promocional do carrossel principal da loja.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "ctaLabel": { "type": "string", "maxLength": 60 },
+        "targetUrl": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "startAt": { "type": "string", "maxLength": 40 },
+        "endAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "imageUrl", "ctaLabel", "targetUrl", "order", "active"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Campanha promocional e cupom de desconto.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "code": { "type": "string", "maxLength": 40 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "productIds": { "type": "array" },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "maxUses": { "type": "number" },
+        "usedCount": { "type": "number" },
+        "minPurchase": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "code", "discountType", "discountValue", "active", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido de compra com itens, envio, rastreamento e status de pagamento.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "shippingAddress": { "type": "object" },
+        "shippingMethod": { "type": "object" },
+        "items": { "type": "array" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "subtotal": { "type": "number" },
+        "discountTotal": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["PIX", "Cartão de Crédito", "Cartão de Débito", "Apple Pay", "Google Pay", "Mercado Pago", "PayPal"] },
+        "paymentStatus": { "type": "string", "maxLength": 60 },
+        "paymentReference": { "type": "string", "maxLength": 160 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Aguardando pagamento",
+            "Pagamento aprovado",
+            "Em preparação",
+            "Enviado",
+            "Em trânsito",
+            "Entregue",
+            "Cancelado",
+            "Reembolsado"
+          ]
+        },
+        "trackingCode": { "type": "string", "maxLength": 80 },
+        "trackingEvents": { "type": "array" },
+        "statusHistory": { "type": "array" },
+        "returnRequest": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "customerEmail", "items", "total", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Avaliação de cliente sobre produto com moderação administrativa.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1500 },
+        "verifiedPurchase": { "type": "boolean" },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "userId", "authorName", "rating", "comment", "verifiedPurchase", "approved", "createdAt"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Carrinho persistente do usuário autenticado.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "updatedAt"]
+    },
+    "Favorites": {
+      "title": "Favorites",
+      "description": "Lista de desejos persistente do usuário.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productIds", "updatedAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Conteúdos institucionais, FAQ e links de redes sociais gerenciáveis pelo admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "aboutTitle": { "type": "string", "maxLength": 160 },
+        "aboutBody": { "type": "string", "maxLength": 6000 },
+        "editorialQuote": { "type": "string", "maxLength": 400 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactAddress": { "type": "string", "maxLength": 300 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "faqItems": { "type": "array" },
+        "privacyPolicy": { "type": "string", "maxLength": 8000 },
+        "returnsPolicy": { "type": "string", "maxLength": 8000 },
+        "termsOfUse": { "type": "string", "maxLength": 8000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Inscrições na newsletter com consentimento LGPD.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "consent": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "consent", "active", "createdAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Registro imutável de ações administrativas para conformidade e segurança.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 160 },
+        "target": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorUid", "actorEmail", "action", "target", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Perfil privado do cliente (PII restrita ao titular e admin)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Catálogo de roupas e acessórios Òsétúrá."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "Banner" },
+      "description": "Banners configuráveis da homepage."
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "Promotion" },
+      "description": "Campanhas e cupons promocionais."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Pedidos realizados na loja."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "Review" },
+      "description": "Avaliações de produtos moderadas."
+    },
+    "/carts/{userId}": {
+      "schema": { "$ref": "Cart" },
+      "description": "Carrinho persistente por usuário."
+    },
+    "/favorites/{userId}": {
+      "schema": { "$ref": "Favorites" },
+      "description": "Lista de favoritos por usuário."
+    },
+    "/siteConfig/{docId}": {
+      "schema": { "$ref": "SiteConfig" },
+      "description": "Configuração institucional, FAQ e redes sociais."
+    },
+    "/newsletter/{subscriberId}": {
+      "schema": { "$ref": "NewsletterSubscriber" },
+      "description": "Lista de inscritos na newsletter."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "AdminAuditLog" },
+      "description": "Auditoria de ações administrativas."
+    }
+  }
+}
